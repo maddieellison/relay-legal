@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build:production",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/app",
+      "destination": "https://apps.apple.com/app/relay-call-assistant/id6804118976",
+      "statusCode": 302
+    }
+  ]
+}
