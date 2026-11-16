@@ -100,7 +100,7 @@ const softwareApplication = {
     'Identifies itself as an AI assistant during calls'
   ]
 };
-await writeFile(path.join(out,'index.html'), document('Relay — AI Phone Call Assistant for iPhone', 'Relay is an AI phone call assistant that calls real businesses on your behalf for reservations, appointments, quotes and information, including supported-language calls abroad.', '/', home, softwareApplication));
+await writeFile(path.join(out,'index.html'), document('Relay — AI Phone Call Assistant for iPhone', 'Relay is an AI phone call assistant for iPhone that calls real businesses for reservations, appointments, quotes and information, including calls abroad.', '/', home, softwareApplication));
 for (const page of productPages) {
   const source = await read(`src/pages/${page.source}`);
   const body = source.replaceAll('{{BASE}}', base).replaceAll('{{DOWNLOAD}}', download).replaceAll('{{APP_STORE_URL}}', esc(config.appStoreUrl)).replaceAll('{{ORIGIN}}', config.origin);
