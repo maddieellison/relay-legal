@@ -18,7 +18,7 @@
 
   <main class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 1 November 2026</p>
+    <p class="updated">Last updated: 5 December 2026</p>
 
     <p>
       Relay ("<strong>Relay</strong>", "we", "us") is an app that makes phone calls on your
@@ -64,6 +64,11 @@
         <td>Call content</td>
         <td>The audio recording of the call, a written transcript, an English translation, the outcome, call length and cost</td>
         <td>To complete your task, show you what happened, and refund a credit if the call fails</td>
+      </tr>
+      <tr>
+        <td>Phone verification</td>
+        <td>If you verify a phone number to receive the free welcome credits: the number you type (used only to send the code, then not stored), a one-way token made from it, the one-time code (stored only in scrambled form), and a scrambled form of your network (IP) address</td>
+        <td>So each phone number can receive the free welcome credits only once, and to stop the code system being misused</td>
       </tr>
       <tr>
         <td>Purchase data</td>
@@ -173,7 +178,7 @@
     <table>
       <tr><th>Provider</th><th>What they do</th><th>Where</th></tr>
       <tr><td>Vapi</td><td>Runs the live voice call (connects the call, speech-to-text and text-to-speech)</td><td>USA</td></tr>
-      <tr><td>Twilio</td><td>Provides the phone number and telephone network to place the call</td><td>USA</td></tr>
+      <tr><td>Twilio</td><td>Provides the phone number and telephone network to place the call. If you verify a phone number, it also sends the one-time code by text message: it receives your number and that message only to deliver the code</td><td>USA</td></tr>
       <tr><td>Anthropic (Claude)</td><td>The AI that speaks on the call, reads call transcripts to produce structured outcomes, and writes replies in Relay AI Support</td><td>USA</td></tr>
       <tr><td>Supabase</td><td>Our database, sign-in and secure backend</td><td>EU / USA</td></tr>
       <tr><td>Apple</td><td>Sign in with Apple, App Store purchases, push notifications</td><td>USA / global</td></tr>
@@ -198,6 +203,8 @@
       <li><strong>Transcripts, translations and outcomes:</strong> kept until you delete your account.</li>
       <li><strong>Support messages and case details:</strong> kept while your account is active. The message, relevant earlier messages and structured call or credit details are sent to Anthropic's commercial API to generate a reply. Under Anthropic's standard API terms, API inputs and outputs are deleted from its systems within 30 days, except where a different retention agreement applies or longer retention is needed for safety or legal reasons.</li>
       <li><strong>Account &amp; call-request data:</strong> kept while your account is active.</li>
+      <li><strong>Phone verification:</strong> Relay does not store your phone number itself, only a one-way token made from it that cannot be turned back into the number. With each code sent, the token and a scrambled form of your network address are kept for up to 48 hours to limit misuse (a daily clean-up deletes them once they are older than 24 hours). Once your number is verified, the token is kept while your account exists. If you delete your account, we keep the token, when the welcome credits were given and how many, with no link to you or your account, for 12 months, only to stop the same number claiming the welcome credits again. Where Relay staff gave the welcome credits by hand as a support exception, a note of who did it and why is kept with that record for the same period.</li>
+      <li><strong>Accounts closed for misuse:</strong> if we close an account for misusing Relay, we keep a one-way fingerprint of its email address (not the address itself) for as long as the block is needed, so it cannot be used to create a new account. If a phone number has been the target of misuse, we may keep a one-way fingerprint of that number (not the number itself) so we are alerted if anyone tries to call it again.</li>
       <li><strong>Purchase/transaction records:</strong> kept as required for tax and accounting.</li>
     </ul>
 
