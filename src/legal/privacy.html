@@ -44,6 +44,7 @@
       <li>We use trusted service providers (listed below) to place calls and run the app. Some are outside the UK/EU.</li>
       <li>You can choose, per call, to let us pass your phone number to the business: off unless you switch it on, and only given if they ask.</li>
       <li>We never sell your data, and we don't use it for advertising or tracking.</li>
+      <li>We send a few usage events (for example, whether a call succeeded) to PostHog in the EU to find and fix problems. They never include what you typed, who you called or what was said (see section 6a).</li>
       <li>You can delete your Relay account and the personal content held in Relay at any time from inside the app. Provider deletion requests may finish afterwards, and processors may retain limited records where required by law or their service obligations.</li>
     </ul>
 
@@ -184,6 +185,7 @@
       <tr><td>Apple</td><td>Sign in with Apple, App Store purchases, push notifications</td><td>USA / global</td></tr>
       <tr><td>Expo (push notifications)</td><td>Delivers the &ldquo;your call is done&rdquo; notification to your phone; receives your device push token and the text of the notification</td><td>USA</td></tr>
       <tr><td>RevenueCat</td><td>Manages in-app purchases of credit packs</td><td>USA</td></tr>
+      <tr><td>PostHog</td><td>Product analytics: receives the usage events described in section 6a</td><td>EU</td></tr>
     </table>
     <p>
       To run each call, Vapi uses speech-recognition and speech-synthesis providers. Currently
@@ -197,6 +199,26 @@
       cross-app advertising or tracking.
     </p>
 
+    <h2>6a. Product analytics</h2>
+    <p>
+      To see whether Relay is working (for example, whether calls succeed and whether new people manage to
+      make their first call) we send a small number of <strong>usage events</strong> to a product-analytics
+      service, PostHog. We do this so we can find and fix problems, not for advertising.
+    </p>
+    <p><strong>What an event contains.</strong> Only choices from fixed lists, and yes/no values:</p>
+    <ul>
+      <li>the type of call (for example reservation or quote), the country called and the language used;</li>
+      <li>how a call ended (done, found something out, needs your decision, no luck, cancelled, or a failure on our side or our provider's), whether your credit was used or returned, and roughly how long it lasted (under 1 minute, 1 to 3, 3 to 10, over 10);</li>
+      <li>whether it was a scheduled call, and whether it was your first, 2nd to 5th, or later call;</li>
+      <li>that you signed up, that you opened the app, that you bought a credit pack (which size), and that credits were added to your account.</li>
+    </ul>
+    <p>Times are rounded down to the hour. Each event is tied to a code made by scrambling your account number one-way (a SHA-256 hash), so the code cannot be turned back into your account number or your email.</p>
+    <p><strong>What is never sent.</strong> The phone number you asked us to call, the business name, anything you typed, the call recording, the transcript or any summary of what was said, your name, your email address, your own phone number, any health or other sensitive detail, your account number, or your location. The app does not use any analytics software that records your screen, your taps or your typing, and we do not use advertising identifiers.</p>
+    <p><strong>Who handles it.</strong> PostHog, in its <strong>EU</strong> data region. PostHog acts as our processor under a data-processing agreement: it may use the events only to provide the analytics service to us. We set it to discard the network (IP) address that every internet request carries.</p>
+    <p><strong>Why we are allowed to.</strong> Our legitimate interest in keeping the service working and improving it, balanced against your rights. The events hold no content of your calls and no direct identifiers.</p>
+    <p><strong>How long.</strong> Events are deleted automatically after 12 months.</p>
+    <p><strong>How to opt out.</strong> Email <a href="mailto:support@callwithrelay.com">support@callwithrelay.com</a> and we will delete the events tied to your code and stop sending new ones. Deleting your account in the app stops any further events, and the events already sent are deleted when they reach 12 months.</p>
+
     <h2>7. How long we keep it</h2>
     <ul>
       <li><strong>Call recordings and provider-held transcripts:</strong> kept by our voice provider (Vapi) for up to 14 days, then deleted; an earlier deletion request is sent from day 6, and failed or refused provider deletions are retried or flagged for manual follow-up and can take longer. This does not necessarily cover audio, logs or metadata held by our telephone carrier (Twilio) or other providers under their own policies.</li>
@@ -205,6 +227,7 @@
       <li><strong>Account &amp; call-request data:</strong> kept while your account is active.</li>
       <li><strong>Phone verification:</strong> Relay does not store your phone number itself, only a one-way token made from it that cannot be turned back into the number. With each code sent, the token and a scrambled form of your network address are kept for up to 48 hours to limit misuse (a daily clean-up deletes them once they are older than 24 hours). Once your number is verified, the token is kept while your account exists. If you delete your account, we keep the token, when the welcome credits were given and how many, with no link to you or your account, for 12 months, only to stop the same number claiming the welcome credits again. Where Relay staff gave the welcome credits by hand as a support exception, a note of who did it and why is kept with that record for the same period.</li>
       <li><strong>Accounts closed for misuse:</strong> if we close an account for misusing Relay, we keep a one-way fingerprint of its email address (not the address itself) for as long as the block is needed, so it cannot be used to create a new account. If a phone number has been the target of misuse, we may keep a one-way fingerprint of that number (not the number itself) so we are alerted if anyone tries to call it again.</li>
+      <li><strong>Usage events (product analytics):</strong> deleted by PostHog after 12 months (section 6a).</li>
       <li><strong>Purchase/transaction records:</strong> kept as required for tax and accounting.</li>
     </ul>
 
