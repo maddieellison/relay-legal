@@ -18,7 +18,7 @@
 
   <main class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 5 December 2026</p>
+    <p class="updated">Last updated: [date this is published]</p>
 
     <p>
       Relay ("<strong>Relay</strong>", "we", "us") is an app that makes phone calls on your
@@ -45,6 +45,7 @@
       <li>You can choose, per call, to let us pass your phone number to the business: off unless you switch it on, and only given if they ask.</li>
       <li>We never sell your data, and we don't use it for advertising or tracking.</li>
       <li>We send a few usage events (for example, whether a call succeeded) to PostHog in the EU to find and fix problems. They never include what you typed, who you called or what was said (see section 6a).</li>
+      <li>If something in Relay breaks, we send an error report to Sentry in the EU so we can fix it. It does not include your name, your account or your calls' recordings and transcripts (see section 6b).</li>
       <li>You can delete your Relay account and the personal content held in Relay at any time from inside the app. Provider deletion requests may finish afterwards, and processors may retain limited records where required by law or their service obligations.</li>
     </ul>
 
@@ -80,6 +81,11 @@
         <td>Basic technical data</td>
         <td>App version and device platform, sent with a support request you make</td>
         <td>To keep the app working and fix problems</td>
+      </tr>
+      <tr>
+        <td>Error reports</td>
+        <td>If something in Relay breaks: the kind of error and where in our code it happened, the app version, your iOS version and iPhone model, and the last few screens and buttons used (see section 6b)</td>
+        <td>To find and fix faults</td>
       </tr>
       <tr>
         <td>Support messages</td>
@@ -186,6 +192,7 @@
       <tr><td>Expo (push notifications)</td><td>Delivers the &ldquo;your call is done&rdquo; notification to your phone; receives your device push token and the text of the notification</td><td>USA</td></tr>
       <tr><td>RevenueCat</td><td>Manages in-app purchases of credit packs</td><td>USA</td></tr>
       <tr><td>PostHog</td><td>Product analytics: receives the usage events described in section 6a</td><td>EU</td></tr>
+      <tr><td>Sentry</td><td>Error reporting: receives the error reports described in section 6b</td><td>EU</td></tr>
     </table>
     <p>
       To run each call, Vapi uses speech-recognition and speech-synthesis providers. Currently
@@ -220,6 +227,23 @@
     <p><strong>How long.</strong> Events are deleted automatically after 12 months.</p>
     <p><strong>How to opt out.</strong> Email <a href="mailto:support@callwithrelay.com">support@callwithrelay.com</a> and we will delete the events tied to your code and stop sending new ones. Deleting your account in the app stops any further events, and the events already sent are deleted when they reach 12 months.</p>
 
+    <h2>6b. Error reports</h2>
+    <p>
+      When something in the app or our backend breaks, an <strong>error report</strong> is sent automatically to
+      an error-reporting service, Sentry, so we can find the fault and fix it. Nothing is sent while Relay is
+      working normally.
+    </p>
+    <p><strong>What a report contains.</strong></p>
+    <ul>
+      <li>the kind of error, a short technical description of it, and where in our code it happened;</li>
+      <li>the app version, your iOS version and your iPhone model;</li>
+      <li>up to 20 of the last steps in the app before the error, such as which screen was opened or which button was tapped. Never what you typed.</li>
+    </ul>
+    <p><strong>What we keep out.</strong> We do not attach your name, email address, account number, device name, call recordings, transcripts, call summaries, screenshots or recordings of your screen. Before a report is sent, Relay also automatically removes anything that looks like a phone number, email address, account or call number, or password-like code. That check recognises patterns, not meaning, so we cannot promise that no other word from a request could ever appear in a technical description.</p>
+    <p><strong>Who handles it.</strong> Sentry, in its <strong>EU</strong> data region, as our processor. Reports are sent over the internet, so Sentry's servers receive the network (IP) address the report comes from; we do not include that address in the report.</p>
+    <p><strong>Why we are allowed to.</strong> Our legitimate interest in keeping the service working, balanced against your rights. We do not use error reports for advertising or tracking.</p>
+    <p><strong>How long.</strong> Sentry deletes error reports after 30 days. Because a report does not say whose it is, we usually cannot find yours to delete it sooner, including when you delete your account. To object or ask a question, email <a href="mailto:support@callwithrelay.com">support@callwithrelay.com</a>.</p>
+
     <h2>7. How long we keep it</h2>
     <ul>
       <li><strong>Call recordings and provider-held transcripts:</strong> kept by our voice provider (Vapi) for up to 14 days, then deleted; an earlier deletion request is sent from day 6, and failed or refused provider deletions are retried or flagged for manual follow-up and can take longer. This does not necessarily cover audio, logs or metadata held by our telephone carrier (Twilio) or other providers under their own policies.</li>
@@ -229,6 +253,7 @@
       <li><strong>Phone verification:</strong> Relay does not store your phone number itself, only a one-way token made from it that cannot be turned back into the number. With each code sent, the token and a scrambled form of your network address are kept for up to 48 hours to limit misuse (a daily clean-up deletes them once they are older than 24 hours). Once your number is verified, the token is kept while your account exists. If you delete your account, we keep the token, when the welcome credits were given and how many, with no link to you or your account, for 12 months, only to stop the same number claiming the welcome credits again. Where Relay staff gave the welcome credits by hand as a support exception, a note of who did it and why is kept with that record for the same period.</li>
       <li><strong>Accounts closed for misuse:</strong> if we close an account for misusing Relay, we keep a one-way fingerprint of its email address (not the address itself) for as long as the block is needed, so it cannot be used to create a new account. If a phone number has been the target of misuse, we may keep a one-way fingerprint of that number (not the number itself) so we are alerted if anyone tries to call it again.</li>
       <li><strong>Usage events (product analytics):</strong> deleted by PostHog after 12 months (section 6a).</li>
+      <li><strong>Error reports:</strong> deleted by Sentry after 30 days (section 6b).</li>
       <li><strong>Purchase/transaction records:</strong> kept as required for tax and accounting.</li>
     </ul>
 
